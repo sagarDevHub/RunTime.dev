@@ -53,9 +53,26 @@ export const demoGenerate = inngest.createFunction(
       const response = await generateText({
         model: groq('llama-3.3-70b-versatile') as unknown as LanguageModel,
         prompt: finalPrompt,
+        experimental_telemetry: {
+          isEnabled: true,
+          recordInputs: true,
+          recordOutputs: true,
+        },
       });
 
       return response;
+    });
+  }
+);
+
+export const demoError = inngest.createFunction(
+  {
+    id: 'demo-error',
+  },
+  { event: 'demo/error' },
+  async ({ step }) => {
+    await step.run('fail', async () => {
+      throw new Error('Inngest error: Background job failed!');
     });
   }
 );

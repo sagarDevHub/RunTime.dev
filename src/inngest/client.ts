@@ -1,3 +1,4 @@
 import { Inngest } from 'inngest';
+import { sentryMiddleware } from '@inngest/middleware-sentry';
 
-export const inngest = new Inngest({ id: 'RunTimeDev' });
+export const inngest = new Inngest({ id: 'RunTimeDev', middleware: [sentryMiddleware()] });
