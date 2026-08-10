@@ -43,13 +43,13 @@ const ProjectsView = () => {
             <div className="flex items-center gap-2 w-full group/logo">
               <Image
                 src="/logo.svg"
-                alt="RunTime.Dev"
+                alt="Centrifuge.Dev"
                 height={32}
                 width={32}
                 className="size-8 md:size-11.5"
               />
               <h1 className={cn('text-4xl md:text-5xl font-semibold', font.className)}>
-                RunTime.Dev
+                Centrifuge.Dev
               </h1>
             </div>
           </div>
