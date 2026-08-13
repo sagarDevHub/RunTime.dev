@@ -6,6 +6,7 @@ import { Id } from '../../../../convex/_generated/dataModel';
 import { cn } from '@/lib/utils';
 import { FaGithub } from 'react-icons/fa';
 import FileExplorer from './file-exploere';
+import EditorView from '@/features/editor/components/editor-view';
 
 const MIN_SIDEBAR_WIDTH = 200;
 const MAX_SIDEBAR_WIDTH = 800;
@@ -71,7 +72,7 @@ const ProjectIdView = ({ projectId }: { projectId: Id<'projects'> }) => {
             </Allotment.Pane>
 
             <Allotment.Pane>
-              <p>Editor View</p>
+              <EditorView projectId={projectId} />
             </Allotment.Pane>
           </Allotment>
         </div>
